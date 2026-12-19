@@ -2,10 +2,19 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" href="assets/fonts/lxgw-wenkai-subset.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="description" content="面向《电路分析》课程的本地期末复习站：六章知识梳理、生活化类比、典型例题、电路图、新手区与进阶区分层练习，以及考前清单。" />
   <title>电路分析期末复习站 · Circuit Learn</title>
-  <style>/* ============================================================
+  <style>/* 移动端无楷体时改用本站自托管开源楷体（霞鹜文楷 OFL），桌面仍优先系统楷体 */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("assets/fonts/lxgw-wenkai-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* ============================================================
    电路分析期末复习站 · Circuit Learn
    排版与字号对齐 Py-learn-for-dhu：Times New Roman + 楷体
    配色改为 PCB 绿 / 铜箔橙 / 焊锡米白的电路实验室风格
@@ -38,7 +47,7 @@
   --danger: #c2544d;
   --shadow: 0 18px 48px rgba(8, 38, 30, .12);
   /* 拉丁字符优先 Times New Roman，中文字符使用楷体 */
-  font-family: "Times New Roman", "KaiTi", "楷体", "STKaiti", serif;
+  font-family: "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", serif;
   color: var(--text);
   background: var(--paper-1);
   font-synthesis: weight;
@@ -49,7 +58,7 @@ body {
   margin: 0;
   min-width: 320px;
   color: var(--text);
-  font-family: "Times New Roman", "KaiTi", "楷体", "STKaiti", serif;
+  font-family: "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", serif;
   font-size: 16px;
   background-color: var(--paper-1);
   background-image:
@@ -234,7 +243,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
   width: 23px;
   flex: 0 0 23px;
   color: #d9b06a;
-  font: 11px "SFMono-Regular", Consolas, "KaiTi", "楷体", monospace;
+  font: 11px "SFMono-Regular", Consolas, "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", monospace;
   text-align: center;
 }
 .nav-item.active .nav-index { color: #f1c57b; }
@@ -248,7 +257,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible {
 }
 .sidebar-progress { margin-top: auto; padding: 17px 11px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
 .progress-heading { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #c6d9cf; }
-.progress-heading strong { color: #f1c57b; font: 12px "SFMono-Regular", Consolas, "KaiTi", "楷体", monospace; white-space: nowrap; }
+.progress-heading strong { color: #f1c57b; font: 12px "SFMono-Regular", Consolas, "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", monospace; white-space: nowrap; }
 .progress-track { height: 6px; border-radius: 8px; background: rgba(255, 255, 255, .12); margin: 11px 0 9px; overflow: hidden; }
 .progress-track span {
   display: block;
@@ -393,7 +402,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
   padding: 12px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, .10);
   color: #c8d8cf;
-  font: 11px "SFMono-Regular", Consolas, "KaiTi", "楷体", monospace;
+  font: 11px "SFMono-Regular", Consolas, "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", monospace;
 }
 .board-dots { display: flex; gap: 5px; }
 .board-dots i { width: 7px; height: 7px; border-radius: 50%; background: #4e7c6c; }
@@ -412,7 +421,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
 .board-readout { padding: 11px 14px; border-right: 1px solid rgba(255, 255, 255, .08); }
 .board-readout:last-child { border-right: 0; }
 .board-readout span { display: block; color: #8ba99c; font: 10px "SFMono-Regular", Consolas, monospace; letter-spacing: .06em; margin-bottom: 4px; }
-.board-readout strong { color: #f1dcae; font: 700 14px "Times New Roman", "KaiTi", "楷体", serif; white-space: nowrap; }
+.board-readout strong { color: #f1dcae; font: 700 14px "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", serif; white-space: nowrap; }
 .board-formula {
   position: absolute;
   right: 16px;
@@ -447,7 +456,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
   border-radius: 14px;
 }
 .stat-item { display: grid; gap: 4px; min-width: 88px; }
-.stat-number { color: var(--board); font: 700 34px/1 "Times New Roman", "KaiTi", "楷体", serif; letter-spacing: -.03em; }
+.stat-number { color: var(--board); font: 700 34px/1 "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", serif; letter-spacing: -.03em; }
 .stat-number span { color: var(--copper); font-size: 17px; margin-left: 5px; }
 .stat-label { color: var(--muted-2); font-size: 13px; }
 .stat-divider { width: 1px; height: 35px; background: var(--line); }
@@ -496,7 +505,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
   border-radius: 999px;
   background: var(--copper-soft);
   color: #764d1c;
-  font-family: "Times New Roman", "KaiTi", "楷体", "STKaiti", serif;
+  font-family: "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", serif;
   font-size: 13px;
   font-style: normal;
   font-weight: 700;
@@ -738,7 +747,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
 .self-test-item { padding: 17px 18px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255, 255, 255, .78); }
 .self-test-item.completed { border-color: #b8dfd3; box-shadow: inset 3px 0 var(--signal); }
 .self-test-top, .exercise-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.exercise-number, .quiz-number { color: var(--muted-2); font: 11px "Consolas", "KaiTi", "楷体", monospace; }
+.exercise-number, .quiz-number { color: var(--muted-2); font: 11px "Consolas", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", monospace; }
 .quiz-type { border-radius: 6px; padding: 4px 7px; font-size: 11px; font-weight: 700; }
 .quiz-type.amber { color: var(--copper-dark); background: var(--copper-soft); }
 .quiz-type.green { color: #1c7462; background: var(--signal-soft); }
@@ -1009,7 +1018,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
 .quiz-actions { display: flex; align-items: center; gap: 10px; }
 
 /* ---------------- 页脚 / Toast / Lightbox ---------------- */
-.site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 0 5.2vw 24px; color: var(--muted-2); font: 11px "Consolas", "KaiTi", "楷体", monospace; letter-spacing: .05em; }
+.site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 0 5.2vw 24px; color: var(--muted-2); font: 11px "Consolas", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai", monospace; letter-spacing: .05em; }
 .toast {
   position: fixed;
   right: 24px;
@@ -1161,7 +1170,204 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
   .chapter-meta { grid-template-columns: 1fr; }
   .chapter-meta > div { border-right: 0; border-bottom: 1px solid var(--line); }
   .chapter-meta > div:last-child { border-bottom: 0; }
-}</style>
+}
+/* ---------------- 手机 / 平板适配（追加） ---------------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sidebar-backdrop { display: none; }
+.back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(255, 253, 246, .94);
+  color: var(--board);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 10px 26px rgba(8, 38, 30, .16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease, background .2s ease;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-to-top:active { background: var(--copper-soft); }
+
+/* 1180 以下：小节页/章节页改为单栏，避免平板与窄笔记本出现“正文被侧栏挤窄” */
+@media (max-width: 1180px) {
+  .module-layout, .topic-layout { grid-template-columns: minmax(0, 1fr); }
+  .module-side, .topic-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topic-side .topic-progress-card, .topic-side .chapter-toc-card { grid-column: span 1; }
+}
+
+/* 1024 以下：平板/手机统一使用抽屉式侧栏，正文获得全宽 */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(86vw, 312px);
+    flex-basis: min(86vw, 312px);
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(22px + env(safe-area-inset-top)) max(15px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(15px, env(safe-area-inset-left));
+    transform: translateX(-106%);
+    transition: transform .25s ease;
+    visibility: hidden;
+    box-shadow: 18px 0 50px rgba(0, 0, 0, .30);
+  }
+  .sidebar.open { transform: translateX(0); visibility: visible; }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 14;
+    background: rgba(6, 26, 20, .52);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .sidebar.open + .sidebar-backdrop { opacity: 1; pointer-events: auto; }
+  body.sidebar-open { overflow: hidden; }
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: calc(14px + env(safe-area-inset-top));
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .10);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    z-index: 2;
+  }
+  .brand { padding-right: 48px; }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--paper-0);
+    color: var(--board);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .topbar {
+    height: auto;
+    min-height: 64px;
+    padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+    gap: 12px;
+  }
+  .breadcrumb { flex: 1 1 auto; overflow: hidden; gap: 10px; }
+  .breadcrumb span { display: none; }
+  .breadcrumb b { max-width: 100%; font-size: 12px; }
+  .breadcrumb b::before { display: none; }
+  .live-pill { display: none; }
+  .topbar-actions { gap: 8px; }
+  .icon-button { width: 40px; height: 40px; flex-basis: 40px; font-size: 18px; }
+  main {
+    padding-top: 30px;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-left: max(18px, 4.5vw, env(safe-area-inset-left));
+    padding-right: max(18px, 4.5vw, env(safe-area-inset-right));
+  }
+  .site-footer {
+    padding-left: max(18px, 4.5vw, env(safe-area-inset-left));
+    padding-right: max(18px, 4.5vw, env(safe-area-inset-right));
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .nav-item { min-height: 44px; padding: 10px 12px; font-size: 15px; }
+  .nav-subitem { display: flex; align-items: center; min-height: 40px; padding: 8px 10px; }
+  .nav-chevron { width: 40px; height: 40px; flex-basis: 40px; }
+  .chapter-toc-item { min-height: 40px; padding: 9px 8px; }
+  .topic-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .math-display { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+}
+
+/* 640 以下：手机阅读模式 */
+@media (max-width: 640px) {
+  .topbar {
+    min-height: 60px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    gap: 10px;
+  }
+  .breadcrumb b { font-size: 12px; }
+  main {
+    padding-top: 22px;
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+  .hero-section { padding: 10px 0 42px; gap: 26px; }
+  .hero-copy h1, .page-intro h1 { font-size: clamp(30px, 9.2vw, 40px); line-height: 1.18; margin: 16px 0; }
+  .hero-lead, .page-intro > p { font-size: 15.5px; line-height: 1.85; }
+  .hero-actions { margin: 24px 0 18px; gap: 14px; }
+  .topic-page-intro { padding-top: 6px; padding-bottom: 18px; }
+  .topic-page-intro h1 { font-size: clamp(25px, 7.4vw, 32px); line-height: 1.38; margin: 12px 0; }
+  .topic-study-card { padding: 18px 15px; }
+  .content-card, .pitfall-card { padding: 16px 14px; }
+  .topic-study-card > p, .topic-points, .topic-steps, .example-card > p, .analogy-card > p, .appendix-card > p { font-size: 15.5px; line-height: 1.88; }
+  .subsection-title { margin: 22px 0 9px; padding-top: 18px; font-size: 19px; gap: 8px; }
+  .appendix-card .appendix-section-title { font-size: 19px; margin: 24px 0 10px; padding-top: 18px; }
+  .example-card, .analogy-card { padding: 15px 13px; margin: 18px 0 8px; }
+  .topic-side { grid-template-columns: 1fr; }
+  .topic-points, .topic-steps { padding-left: 20px; }
+
+  /* 表格：手机可横向滑动，列宽不被压成竖排单字 */
+  .table-wrap { margin: 14px -2px; overflow-x: auto; }
+  .content-table { min-width: 440px; font-size: 14px; line-height: 1.65; }
+  .content-table th, .content-table td { padding: 8px 10px; }
+
+  /* 公式：长公式在容器内横向滑动，不撑破页面 */
+  .math-display { margin: 11px -1px; padding: 8px 6px; font-size: .97em; }
+  .topic-study-card p mjx-container, .topic-study-card li mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+  /* 题库与选项卡：压缩留白、扩大点击面积 */
+  .filter-group { gap: 8px; margin-bottom: 14px; }
+  .filter-row { gap: 6px; margin: 4px 0 14px; }
+  .filter-button { padding: 8px 10px; min-height: 38px; font-size: 13px; line-height: 1.35; }
+  .filter-label { min-width: 34px; font-size: 12px; }
+  .practice-tip { flex-direction: column; gap: 4px; padding: 10px 12px; font-size: 14px; line-height: 1.65; }
+  .practice-tip strong { white-space: normal; }
+  .quiz-card, .exercise-card.content-card { padding: 16px 14px; }
+  .quiz-card h2 { font-size: 15.5px; line-height: 1.82; margin: 11px 0; }
+  .tier-head, .quiz-tier-head { padding: 11px 12px; gap: 9px; }
+  .tier-copy h4, .tier-copy h2 { font-size: 15.5px; }
+  .tier-copy p { font-size: 12.5px; line-height: 1.55; }
+  .tier-count { margin-left: 0; font-size: 11.5px; }
+  .quiz-score { width: 100%; min-width: 0; }
+  .stat-strip { padding: 16px; }
+  .stat-number { font-size: 28px; }
+  .lightbox { padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .lightbox-close { right: max(12px, env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); width: 44px; height: 44px; }
+  .back-to-top { right: max(14px, env(safe-area-inset-right)); bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+</style>
 </head>
 <body>
   <svg class="bg-traces" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1211,10 +1417,11 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
         <span>2026 秋季学期</span>
       </div>
     </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
     <div class="page">
       <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="打开复习导航">☰</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="打开复习导航" aria-expanded="false" aria-controls="sidebar">☰</button>
         <div class="breadcrumb"><span>CIRCUIT LAB · 电路分析</span><b id="breadcrumbCurrent">课程首页</b></div>
         <div class="topbar-progress" aria-label="学习总进度">
           <span id="topProgressLabel">总进度 0%</span>
@@ -1234,6 +1441,8 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
       </footer>
     </div>
   </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部">↑</button>
 
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox-close" id="lightboxClose" aria-label="关闭大图">×</button>
@@ -1278,6 +1487,16 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
   const crumb = document.getElementById("breadcrumbCurrent");
   const toastEl = document.getElementById("toast");
   const sidebar = document.getElementById("sidebar");
+  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const menuToggle = document.getElementById("menuToggle");
+  const sidebarClose = document.getElementById("sidebarClose");
+  const backToTop = document.getElementById("backToTop");
+  function setSidebar(open) {
+    sidebar.classList.toggle("open", open);
+    document.body.classList.toggle("sidebar-open", open);
+    if (menuToggle) menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && sidebarClose) sidebarClose.focus({ preventScroll: true });
+  }
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
@@ -1587,11 +1806,11 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
 
             <!-- 电流方向与标注 -->
             <path d="M138 80 H 184" fill="none" stroke="#f0b35c" stroke-width="2" marker-end="url(#heroArrow)"/>
-            <text x="132" y="70" fill="#f0b35c" font-size="14" font-family="Times New Roman, KaiTi, serif" font-style="italic">i(t)</text>
-            <text x="238" y="60" fill="#f7e7c4" font-size="16" font-family="Times New Roman, KaiTi, serif">R<tspan dx="5" font-size="12" fill="#9cc2b3">10 Ω</tspan></text>
-            <text x="347" y="54" fill="#f7e7c4" font-size="16" font-family="Times New Roman, KaiTi, serif">C<tspan dx="5" font-size="12" fill="#9cc2b3">2 μF</tspan></text>
-            <text x="464" y="60" fill="#f7e7c4" font-size="16" font-family="Times New Roman, KaiTi, serif">L<tspan dx="5" font-size="12" fill="#9cc2b3">40 mH</tspan></text>
-            <text x="42" y="200" fill="#9cc2b3" font-size="14" font-family="Times New Roman, KaiTi, serif" font-style="italic">u<tspan dy="4" font-size="10">S</tspan><tspan dy="-4">(t)</tspan></text>
+            <text x="132" y="70" fill="#f0b35c" font-size="14" font-family="Times New Roman, KaiTi, STKaiti, Kaiti SC, LXGW WenKai, serif" font-style="italic">i(t)</text>
+            <text x="238" y="60" fill="#f7e7c4" font-size="16" font-family="Times New Roman, KaiTi, STKaiti, Kaiti SC, LXGW WenKai, serif">R<tspan dx="5" font-size="12" fill="#9cc2b3">10 Ω</tspan></text>
+            <text x="347" y="54" fill="#f7e7c4" font-size="16" font-family="Times New Roman, KaiTi, STKaiti, Kaiti SC, LXGW WenKai, serif">C<tspan dx="5" font-size="12" fill="#9cc2b3">2 μF</tspan></text>
+            <text x="464" y="60" fill="#f7e7c4" font-size="16" font-family="Times New Roman, KaiTi, STKaiti, Kaiti SC, LXGW WenKai, serif">L<tspan dx="5" font-size="12" fill="#9cc2b3">40 mH</tspan></text>
+            <text x="42" y="200" fill="#9cc2b3" font-size="14" font-family="Times New Roman, KaiTi, STKaiti, Kaiti SC, LXGW WenKai, serif" font-style="italic">u<tspan dy="4" font-size="10">S</tspan><tspan dy="-4">(t)</tspan></text>
 
             <!-- 流动光点与电流轨迹 -->
             <path d="M105 162 V 98 H 206 M294 98 H 352 M370 98 H 452 M516 98 H 515 V 278 H 105 V 228"
@@ -1600,7 +1819,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
             <circle cx="425" cy="98" r="4.5" fill="#7ce1c6" class="theme-pulse delay" filter="url(#heroGlow)"/>
             <circle cx="515" cy="214" r="4.5" fill="#f3b560" class="theme-pulse delay" filter="url(#heroGlow)"/>
 
-            <text x="44" y="328" fill="#86a99b" font-size="12" font-family="Times New Roman, KaiTi, serif">串联回路：同一电流流过 R、L、C，电压按相量相加</text>
+            <text x="44" y="328" fill="#86a99b" font-size="12" font-family="Times New Roman, KaiTi, STKaiti, Kaiti SC, LXGW WenKai, serif">串联回路：同一电流流过 R、L、C，电压按相量相加</text>
           </svg>
           <div class="board-formula">$\\dot{U}=Z\\dot{I}$</div>
         </div>
@@ -2299,7 +2518,7 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
       renderAppendix();
     }
 
-    sidebar.classList.remove("open");
+    setSidebar(false);
     typesetMath();
   }
 
@@ -2345,16 +2564,16 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
 
   document.addEventListener("click", (event) => {
     const target = event.target.closest(
-      "[data-go],[data-toggle-section],[data-mark-topic],[data-reveal-test],[data-filter],[data-level-filter],[data-scroll-to],.figure-zoom,#menuToggle,#sidebarClose,#resetProgress,#lightboxClose"
+      "[data-go],[data-toggle-section],[data-mark-topic],[data-reveal-test],[data-filter],[data-level-filter],[data-scroll-to],.figure-zoom,#menuToggle,#sidebarClose,#sidebarBackdrop,#resetProgress,#lightboxClose"
     );
     if (!target) return;
 
     if (target.id === "menuToggle") {
-      sidebar.classList.toggle("open");
+      setSidebar(!sidebar.classList.contains("open"));
       return;
     }
-    if (target.id === "sidebarClose") {
-      sidebar.classList.remove("open");
+    if (target.id === "sidebarClose" || target.id === "sidebarBackdrop") {
+      setSidebar(false);
       return;
     }
     if (target.id === "lightboxClose") {
@@ -2461,13 +2680,23 @@ main { max-width: 1420px; margin: 0 auto; padding: 56px 5.2vw 78px; }
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeLightbox();
-      sidebar.classList.remove("open");
+      setSidebar(false);
     }
   });
 
   window.addEventListener("hashchange", () => {
     state.route = parseHash();
     render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1024 && sidebar.classList.contains("open")) setSidebar(false);
+  });
+  window.addEventListener("scroll", () => {
+    if (backToTop) backToTop.classList.toggle("show", window.scrollY > 560);
+  }, { passive: true });
+  backToTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
